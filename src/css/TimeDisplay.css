@@ -1,0 +1,149 @@
+.time-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.time-display__status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #475569;
+  transition: color 0.3s ease;
+}
+
+.status-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3),
+              0 0 8px currentColor;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.status-dot--idle {
+  background: #f97316;
+  color: #f97316;
+}
+
+.status-dot--running {
+  background: #10b981;
+  color: #10b981;
+}
+
+.status-dot--paused {
+  background: #ef4444;
+  color: #ef4444;
+  animation: none;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.time-display__primary {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.25rem;
+  font-family: "Roboto Mono", monospace;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.time-big {
+  font-size: 2.5rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: #0f172a;
+  transition: transform 0.2s ease;
+}
+
+.time-big:hover {
+  transform: scale(1.02);
+}
+
+.time-ms {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 0;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.time-display__secondary {
+  font-family: "Roboto Mono", monospace;
+  font-size: 0.95rem;
+  color: #64748b;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 640px) {
+  .time-display {
+    gap: 0.9rem;
+  }
+
+  .time-big {
+    font-size: 2.2rem;
+  }
+
+  .time-ms {
+    font-size: 1rem;
+  }
+
+  .time-display__secondary {
+    font-size: 0.9rem;
+  }
+
+  .time-display__status {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .time-display {
+    gap: 0.75rem;
+  }
+
+  .time-big {
+    font-size: 1.8rem;
+  }
+
+  .time-ms {
+    font-size: 0.9rem;
+  }
+
+  .time-display__secondary {
+    font-size: 0.85rem;
+  }
+
+  .time-display__status {
+    font-size: 0.75rem;
+    gap: 0.35rem;
+  }
+
+  .status-dot {
+    width: 0.6rem;
+    height: 0.6rem;
+  }
+}
